@@ -1,0 +1,384 @@
+html {
+    background-color: #02030a;
+}
+
+body, .dashboard-body, .service-layout {
+    background: transparent;
+    color: #d0d8ea;
+}
+
+/* Titles: white */
+.dashboard-welcome h1, .dashboard-section-title, .dashboard-stat-number, .dashboard-panel h3,
+.dashboard-list-item h4, .dashboard-shortcut h4, .service-topbar h2, .service-intro h1,
+.section-heading h3, .service-card h5, .post-item h6, .resource-intro h1, .resource-item h5,
+.team-up-section-heading h3, .team-up-card h5, .team-task-heading h6, .team-task-details strong,
+.project-room-header h3, .project-room-panel-heading h5, .project-discussion-message-head strong,
+.lost-student-card h5, .lost-item-title, .lost-details-header h4, .lost-detail-card p,
+.project-admin-title, .resources-heading h1, .admin-resources-table .resource-title,
+.student-name, .team-up-form-panel .form-label, .admin-resource-form .form-label,
+.project-room-members, .modal-title, h1, h2, h3, h4, h5, h6 {
+    color: #ffffff;
+}
+
+/* Gray texts */
+.dashboard-welcome p, .dashboard-stat-label, .dashboard-list-item p, .dashboard-empty,
+.dashboard-shortcut p, .dashboard-note, .service-intro p:last-child, .service-item p,
+.service-item small, .empty-state, .service-footer, .dashboard-footer, .resource-intro p:last-child,
+.resource-item p, .resource-meta, .team-up-section-heading p:last-child, .team-up-card-description,
+.team-up-empty, .team-task-heading span, .team-task-details small, .team-task-empty,
+.project-room-header p:last-child, .project-room-panel-heading span,
+.project-discussion-message-head small, .project-discussion-message p, .lost-student-description,
+.lost-student-details p, .lost-item-description, .lost-admin-empty, .lost-detail-card small,
+.project-admin-description, .project-request-item small, .project-admin-empty,
+.resources-heading p:last-child, .resources-footnote, .resources-empty, .students-heading p:last-child,
+.students-footnote, .students-empty, .text-muted, .dashboard-user {
+    color: #b8c1d6 !important;
+}
+
+/* The blue of the old design becomes gold */
+.dashboard-brand span, .service-brand span, .dashboard-stat-icon, .dashboard-shortcut-icon,
+.service-intro h1 span, .resource-intro h1 span, .resource-intro-icon, .resource-item-icon,
+.resource-total, .student-avatar, .lost-stat-card h3, .lost-student-details i,
+.project-requests-details summary, .resource-category-badge {
+    color: #ffcf6b;
+}
+
+.dashboard-stat-icon, .dashboard-shortcut-icon, .resource-intro-icon, .resource-item-icon,
+.resource-total, .student-avatar, .resource-category-badge {
+    background: rgba(255, 207, 107, 0.15);
+}
+
+.sidebar-label, .topbar-subtitle, .section-label, .intro-label {
+    color: #ffcf6b;
+}
+
+/* ---------- 2. SURFACES, MENU, FORMS, TABLES, BUTTONS ---------- */
+
+.dashboard-navbar, .service-sidebar {
+    background-color: rgba(2, 4, 12, 0.7);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.service-sidebar {
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.service-link {
+    color: #c5cddc;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.service-link:hover, .service-link.active {
+    background: rgba(255, 207, 107, 0.15);
+    color: #ffcf6b;
+}
+
+/* White cards become dark glass */
+.dashboard-stat, .dashboard-panel, .dashboard-shortcut, .service-card, .service-item,
+.service-intro, .resource-intro, .resource-search-panel, .resource-item, .team-up-intro,
+.team-up-form-panel, .team-up-card, .team-up-empty, .project-room-header, .project-room-panel,
+.lost-student-card, .lost-detail-card, .project-request-item, .project-discussion-message,
+.team-task-item, .modal-content, .empty-state {
+    background: rgba(5, 8, 20, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    color: #d0d8ea;
+}
+
+.team-up-intro, .project-room-header {
+    background: linear-gradient(120deg, rgba(5, 8, 20, 0.7), rgba(36, 87, 214, 0.18));
+}
+
+/* Cards go up when the mouse is over them */
+.dashboard-stat, .dashboard-shortcut, .service-item, .resource-item, .team-up-card, .lost-student-card {
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.dashboard-stat:hover, .dashboard-shortcut:hover, .service-item:hover, .resource-item:hover,
+.team-up-card:hover, .lost-student-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffcf6b;
+}
+
+.dashboard-list-item, .post-item, .team-task-item, .team-task-workspace, .lost-student-details,
+.lost-student-actions, .lost-details-header, .dashboard-footer {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-note {
+    background: rgba(255, 207, 107, 0.1);
+    border-left-color: #ffcf6b;
+}
+
+.team-up-meta-chip, .team-task-status, .project-room-member, .resource-category {
+    background: rgba(255, 255, 255, 0.1);
+    color: #d0d8ea;
+}
+
+/* Cards of Services Home (this class had no style before) */
+.service-home-card {
+    display: block;
+    height: 100%;
+    padding: 24px;
+    text-decoration: none;
+    color: #b8c1d6;
+    background: rgba(5, 8, 20, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.service-home-card:hover {
+    transform: translateY(-6px);
+    border-color: #ffcf6b;
+    color: #b8c1d6;
+}
+
+.home-card-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #ffcf6b;
+    background: rgba(255, 207, 107, 0.15);
+    border-radius: 12px;
+}
+
+.service-home-card h5 {
+    color: #ffffff;
+}
+
+.service-home-card p {
+    color: #b8c1d6 !important;
+}
+
+.service-home-card span {
+    color: #ffcf6b;
+    font-weight: bold;
+}
+
+/* The panel was 100% high and went over the title of the next row */
+.dashboard-panel {
+    height: auto;
+    min-height: 150px;
+}
+
+.text-primary {
+    color: #ffcf6b !important;
+}
+
+/* Tables */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #d0d8ea;
+    --bs-table-border-color: rgba(255, 255, 255, 0.1);
+    --bs-table-hover-bg: rgba(255, 207, 107, 0.07);
+    --bs-table-hover-color: #ffffff;
+}
+
+.lost-admin-table thead th, .project-admin-table thead th, .admin-resources-table thead th,
+.students-table thead th {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffcf6b;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.lost-admin-table tbody td, .project-admin-table tbody td, .admin-resources-table tbody td,
+.students-table tbody td {
+    color: #d0d8ea;
+}
+
+.lost-admin-table tbody tr:hover, .project-admin-table tbody tr:hover,
+.admin-resources-table tbody tr:hover {
+    background-color: rgba(255, 207, 107, 0.07);
+}
+
+/* Forms */
+.form-control, .form-select {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff;
+}
+
+.form-control::placeholder {
+    color: #8c97b0;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffcf6b !important;
+    box-shadow: 0 0 0 3px rgba(255, 207, 107, 0.25);
+    color: #ffffff;
+}
+
+.form-select option {
+    background-color: #0b1233;
+    color: #ffffff;
+}
+
+.form-label, label {
+    color: #ffffff;
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #ffcf6b;
+    background-image: none;
+    border-color: #ffcf6b;
+    color: #000000;
+    font-weight: bold;
+    transition: transform 0.25s;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #ffb938;
+    border-color: #ffb938;
+    color: #000000;
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    border-color: #ffcf6b;
+    color: #ffcf6b;
+}
+
+.btn-outline-primary:hover {
+    background-color: #ffcf6b;
+    color: #000000;
+}
+
+.btn-outline-secondary {
+    border-color: #9ba9bf;
+    color: #dfe6f5;
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(255, 207, 107, 0.15);
+    border-color: #ffcf6b;
+    color: #ffcf6b;
+}
+
+::selection {
+    background-color: #ffcf6b;
+    color: #000000;
+}
+
+/* ==========================================
+   3. ADVANCED (not in the course yet)
+   ========================================== */
+
+/* The sky: same dark gradient and aurora as the public pages, but it does not move fast */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(ellipse 60% 40% at 10% 10%, rgba(0, 255, 163, 0.16), transparent),
+        radial-gradient(ellipse 55% 45% at 90% 5%, rgba(124, 58, 237, 0.24), transparent),
+        linear-gradient(#02030a 0%, #0a1030 70%, #16224d 100%);
+    background-size: 140% 140%, 140% 140%, 100% 100%;
+    animation: aurora 30s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+    from { background-position: 0% 0%, 100% 0%, 0 0; }
+    to   { background-position: 100% 30%, 0% 20%, 0 0; }
+}
+
+/* Few stars that twinkle slowly */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-image:
+        radial-gradient(1px 2px at 59% 67%, #fff, transparent),
+        radial-gradient(2px 1px at 25% 67%, #fff, transparent),
+        radial-gradient(1px 1px at 14% 59%, #fff, transparent),
+        radial-gradient(1px 1px at 13% 70%, #fff, transparent),
+        radial-gradient(2px 1px at 78% 52%, #fff, transparent),
+        radial-gradient(1px 1px at 81% 3%, #fff, transparent),
+        radial-gradient(2px 1px at 9% 6%, #fff, transparent),
+        radial-gradient(1px 1px at 78% 5%, #fff, transparent),
+        radial-gradient(1px 2px at 58% 77%, #fff, transparent),
+        radial-gradient(1px 1px at 83% 39%, #fff, transparent),
+        radial-gradient(1px 1px at 86% 12%, #fff, transparent),
+        radial-gradient(1px 2px at 54% 72%, #fff, transparent),
+        radial-gradient(1px 2px at 42% 31%, #fff, transparent),
+        radial-gradient(2px 2px at 5% 10%, #fff, transparent),
+        radial-gradient(2px 1px at 53% 15%, #fff, transparent),
+        radial-gradient(1px 2px at 10% 4%, #fff, transparent),
+        radial-gradient(2px 1px at 29% 28%, #fff, transparent),
+        radial-gradient(1px 2px at 50% 92%, #fff, transparent),
+        radial-gradient(1px 2px at 11% 74%, #fff, transparent),
+        radial-gradient(2px 1px at 88% 36%, #fff, transparent),
+        radial-gradient(1px 1px at 41% 44%, #fff, transparent),
+        radial-gradient(1px 2px at 17% 19%, #fff, transparent),
+        radial-gradient(1px 1px at 3% 9%, #fff, transparent),
+        radial-gradient(1px 2px at 24% 89%, #fff, transparent),
+        radial-gradient(2px 1px at 59% 67%, #fff, transparent),
+        radial-gradient(1px 1px at 55% 84%, #fff, transparent),
+        radial-gradient(1px 1px at 52% 55%, #fff, transparent),
+        radial-gradient(1px 1px at 36% 77%, #fff, transparent),
+        radial-gradient(1px 1px at 28% 25%, #fff, transparent),
+        radial-gradient(1px 1px at 7% 20%, #fff, transparent),
+        radial-gradient(1px 2px at 35% 3%, #fff, transparent),
+        radial-gradient(2px 2px at 39% 51%, #fff, transparent),
+        radial-gradient(1px 1px at 13% 28%, #fff, transparent),
+        radial-gradient(2px 1px at 3% 78%, #fff, transparent),
+        radial-gradient(1px 2px at 81% 60%, #fff, transparent),
+        radial-gradient(1px 2px at 75% 19%, #fff, transparent),
+        radial-gradient(1px 1px at 82% 21%, #fff, transparent),
+        radial-gradient(1px 1px at 80% 33%, #fff, transparent),
+        radial-gradient(2px 1px at 22% 96%, #fff, transparent),
+        radial-gradient(2px 1px at 89% 51%, #fff, transparent),
+        radial-gradient(1px 1px at 55% 8%, #fff, transparent),
+        radial-gradient(1px 1px at 6% 67%, #fff, transparent),
+        radial-gradient(1px 1px at 96% 92%, #fff, transparent),
+        radial-gradient(1px 2px at 55% 78%, #fff, transparent),
+        radial-gradient(1px 2px at 68% 24%, #fff, transparent);
+    opacity: 0.5;
+    animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to   { opacity: 0.6; }
+}
+
+/* Glass effect */
+.dashboard-navbar, .service-sidebar, .dashboard-stat, .dashboard-panel, .dashboard-shortcut, .service-card, .service-item,
+.service-intro, .resource-intro, .resource-search-panel, .resource-item, .team-up-intro,
+.team-up-form-panel, .team-up-card, .team-up-empty, .project-room-header, .project-room-panel,
+.lost-student-card, .lost-detail-card, .project-request-item, .project-discussion-message,
+.team-task-item, .modal-content {
+    backdrop-filter: blur(8px);
+}
+
+/* The main part of each page appears from the bottom */
+.dashboard-main .container, .service-main {
+    animation: appear 0.8s ease both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+}
+
+/* People who do not like animations (system setting) see a still page */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

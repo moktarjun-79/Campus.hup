@@ -1,0 +1,798 @@
+==============================================================
+  CampusHub - Chaque fonction expliquée simplement + les fichiers CSS
+  (écrit à partir du vrai code du dossier refactored)
+==============================================================
+
+Comment lire ce fichier ?
+- Pour chaque fichier : d'abord son RÔLE (ce qu'il fait en général),
+  puis ses fonctions une par une.
+- Chaque fichier JS a un titre, puis ses fonctions dans l'ordre du fichier.
+- La première ligne de chaque fonction dit "ce qu'elle fait" en une phrase.
+- À la fin : les fichiers CSS, ce que fait chacun et ses classes principales.
+- Le schéma qui se répète dans chaque page (à retenir, c'est le plus
+  important pour la présentation) :
+    1) requireRole  : l'utilisateur a-t-il le droit d'entrer ?
+    2) getData      : lire les données dans le LocalStorage
+    3) render...    : construire du HTML et le mettre dans la page (innerHTML)
+    4) événement (click/submit) : l'utilisateur fait une action
+    5) saveData     : sauvegarder le changement
+    6) addLog       : noter ce qui s'est passé
+    7) render...    : réafficher la page
+
+
+##############################################################
+  PARTIE 1 : fichiers JS
+##############################################################
+
+L'ordre de chargement est important : storage.js d'abord, puis helpers.js,
+puis le fichier de la page.
+Raison : les fichiers partagent les variables et les fonctions au même
+endroit (global). Le fichier qui utilise une fonction doit donc venir après
+celui qui la définit.
+
+
+==============================================================
+1) storage.js  (230 lignes)  - Données et session
+==============================================================
+
+RÔLE DU FICHIER
+  C'est la "base" du projet : il gère les données (LocalStorage) et la
+  session (qui est connecté). Toutes les autres pages l'utilisent, c'est
+  pourquoi il est chargé en premier. Il ne dessine rien à l'écran : il lit,
+  sauvegarde, cherche et protège les pages.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+KEYS
+  Objet qui contient les noms de toutes les "tables" sauvegardées dans le
+  navigateur. Au lieu d'écrire "campushub_events" partout, on écrit
+  KEYS.EVENTS.
+
+getData(key)
+  Lit un texte dans le LocalStorage et le transforme en tableau (JSON.parse).
+  S'il n'y a rien ou en cas d'erreur, elle renvoie un tableau vide [] et la
+  page ne plante pas.
+
+saveData(key, data)
+  Transforme le tableau en texte (JSON.stringify) et le sauvegarde.
+  Renvoie true si la sauvegarde a réussi, false sinon.
+
+makeId()
+  Crée un numéro unique pour chaque nouvel élément (heure actuelle +
+  nombre aléatoire).
+
+today()
+  Renvoie la date du jour sous la forme 2026-11-29 (pour comparer avec les
+  dates des événements).
+
+findById(list, id)
+  Parcourt la liste et renvoie l'élément qui a cet id, ou null s'il n'existe
+  pas.
+
+removeById(list, id)
+  Renvoie une nouvelle liste avec tous les éléments sauf celui qui a cet id
+  (suppression).
+
+findByMatricule(list, matricule, role)
+  Cherche un compte ou un étudiant par son matricule. role est facultatif
+  (student ou admin).
+
+currentUser()
+  Renvoie l'utilisateur connecté en ce moment (depuis la clé de session),
+  ou null.
+
+setSession(user)
+  Enregistre qui est l'utilisateur actuel (c'est la "connexion").
+
+logoutUser()
+  Efface la session et redirige vers ../login.html.
+
+addLog(action, details)
+  Ajoute une ligne au journal d'activité (action, détails, qui, quand).
+  Ne garde que les 100 derniers enregistrements.
+
+requireRole(role)
+  Le gardien de la page. Si l'utilisateur n'est pas connecté avec ce rôle,
+  elle le redirige vers login et renvoie null. Sinon elle renvoie
+  l'utilisateur.
+
+setupLogout(buttonId, logAction, logDetails)
+  Relie le bouton de déconnexion : confirmation (confirm), puis journal
+  (si logAction n'est pas vide), puis logoutUser(). Passer "" et "" si on
+  ne veut pas de journal.
+
+DEMO_STUDENTS
+  Liste de 6 étudiants de démonstration (numéro + code de vérification)
+  pour la page d'inscription. Ce ne sont pas des comptes.
+
+initializeStorage()
+  Premier lancement : crée une liste vide pour chaque clé inexistante et
+  ajoute les étudiants de démonstration à la liste des étudiants approuvés.
+
+
+==============================================================
+2) helpers.js  (environ 130 lignes)  - Outils de page
+==============================================================
+
+RÔLE DU FICHIER
+  Une boîte à outils pour l'affichage : sécuriser un texte, lire un champ,
+  afficher un message, formater une date, filtrer par recherche. Ces
+  fonctions évitent de répéter le même code dans chaque page. Il dépend de
+  storage.js, donc il est chargé juste après.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+escapeHTML(value)
+  Transforme < > & et les guillemets en symboles sûrs. On l'utilise avant de
+  mettre un texte écrit par un utilisateur dans innerHTML, pour qu'aucun
+  code malveillant ne soit exécuté (XSS).
+
+getValue(id)
+  Renvoie le texte d'un champ de saisie sans les espaces aux extrémités.
+
+setText(id, text)
+  Met un texte dans un élément.
+
+setValues({id: valeur, ...})
+  Remplit plusieurs champs d'un coup (utilisé pour la modification).
+
+showMessage(boxId, message, type, dismissible)
+  Affiche une alerte Bootstrap (succès/erreur/avertissement) dans une boîte.
+  Avec dismissible=true, elle ajoute un bouton de fermeture.
+
+listItem(title, lines)
+  Construit une petite carte pour le tableau de bord : un titre et des
+  lignes de texte.
+
+fillList(boxId, html, emptyText)
+  Met la liste dans la boîte ; si elle est vide, affiche un message
+  "aucun élément".
+
+matchesSearch(searchText, values)
+  true si l'un des textes de values contient le mot recherché (sans
+  différence majuscule/minuscule).
+
+formatDate(value, withTime, fallback)
+  Met en forme la date pour l'affichage, et renvoie fallback si la date
+  n'est pas valide.
+
+getFullName(user)
+  Prénom + nom ; s'il n'y en a pas, renvoie le matricule.
+
+getUserName(userId, notFoundText)
+  Cherche le nom d'un utilisateur à partir de son id (pour l'affichage
+  seulement).
+
+getEventDate(event)
+  Renvoie la date de l'événement (accepte les champs date ou eventDate).
+
+countUpcomingEvents(events)
+  Compte les événements dont la date est aujourd'hui ou après.
+
+getMembers(project)
+  Renvoie la liste des membres du projet (ou [] s'il n'y en a pas).
+
+migrateProjectPlaces(projects)
+  Convertit les anciens projets (qui stockaient le total des places) vers la
+  nouvelle méthode (places restantes). Ne s'exécute qu'une fois par projet
+  (placesCounted).
+
+
+==============================================================
+3) auth.js  - Connexion, création de compte (parties communes) et contact
+==============================================================
+
+RÔLE DU FICHIER
+  Gère la sécurité des mots de passe (sel + empreinte SHA-256), la
+  connexion et le formulaire de contact. C'est ici qu'on vérifie qui a le
+  droit d'entrer, puis qu'on ouvre la session.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+toHex(bytes)
+  Transforme des octets en texte hexadécimal (pour stocker l'empreinte).
+
+hashPassword(password, salt)  [async]
+  Calcule l'empreinte SHA-256 du mot de passe + sel. On ne stocke jamais le
+  mot de passe lui-même.
+  (Demande http://localhost ou https ; ne marche pas depuis file://)
+
+makeSalt()
+  Crée un "sel" aléatoire. Même si deux mots de passe sont identiques, leurs
+  empreintes sont différentes.
+
+ensureDemoAdmin()  [async]
+  Vérifie que l'administrateur de démonstration existe, et renouvelle son
+  sel et son empreinte (mot de passe CampusHub@2026 d'après la version
+  d'origine).
+  ATTENTION : dans ton auth.js actuel, elle cherche "ADMIN001" mais stocke
+  "ADMIN01" : cela crée des administrateurs en double et fausse le compteur
+  "Total accounts". Correction : comparer avec "ADMIN01".
+
+(code du formulaire dans le même fichier, sans fonction nommée)
+  Événement submit du formulaire de connexion : lit les champs, vérifie le
+  compte, le rôle et qu'il est actif, compare l'empreinte, puis
+  setSession + addLog + redirection vers le tableau de bord.
+
+verif()
+  Appelée par le formulaire de contact (onsubmit). Vérifie les champs,
+  enregistre le message dans campushub_messages (le plus récent en
+  premier) et affiche un succès.
+
+
+==============================================================
+4) register.js  - Création de compte en deux étapes
+==============================================================
+
+RÔLE DU FICHIER
+  Gère la page d'inscription. Un étudiant ne peut créer un compte que s'il
+  est d'abord vérifié (numéro + code), puis il choisit son mot de passe.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+(pas de fonctions nommées, seulement des événements)
+  Étape 1 : vérification. Lit le numéro et le code, cherche dans
+    APPROVED_STUDENTS et vérifie avec une chaîne if/else if. En cas de
+    succès, il garde l'étudiant dans la variable verifiedStudent et
+    affiche la section du mot de passe (classList.remove("d-none")).
+  Étape 2 : crée le compte avec sel et empreinte, marque le code comme
+    utilisé, puis redirige vers login. Ne marche que si verifiedStudent
+    n'est pas vide.
+
+
+==============================================================
+5) student.js  - Tableau de bord étudiant et accueil
+==============================================================
+
+RÔLE DU FICHIER
+  Gère deux pages de l'étudiant : l'accueil des services et le tableau de
+  bord (chiffres et dernières activités). Un seul fichier, deux pages.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+newestFirst(list)
+  Renvoie une copie de la liste triée du plus récent au plus ancien
+  (selon createdAt).
+
+showStudentDashboard()
+  Remplit le tableau de bord étudiant : 4 chiffres, et les listes de
+  dernière activité, événements à venir, ressources et publications.
+
+showServicesHome()
+  Écrit le nom de l'étudiant sur l'accueil et active le bouton de
+  déconnexion.
+
+(en bas du fichier)
+  requireRole("student") puis : si l'élément dashboardUserName existe, on
+  lance le tableau de bord, sinon on lance l'accueil. Ainsi un seul
+  fichier sert deux pages.
+
+
+==============================================================
+6) events.js  - Événements côté étudiant
+==============================================================
+
+RÔLE DU FICHIER
+  Gère la page des événements côté étudiant : voir les événements,
+  chercher, filtrer, s'inscrire et annuler son inscription.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+isRegistered(eventId)
+  true si l'étudiant actuel est inscrit à cet événement.
+
+registerForEvent(eventId)
+  Inscrit l'étudiant. Refuse si l'événement est terminé ou si l'étudiant est
+  déjà inscrit. En cas de succès : ajoute l'inscription + journal +
+  message + réaffichage.
+
+cancelRegistration(eventId)
+  Supprime l'inscription de l'étudiant à cet événement (après
+  confirmation) et le note dans le journal.
+
+updateEventStatistics()
+  Calcule les trois chiffres : événements disponibles, mes inscriptions,
+  à venir.
+
+renderEvents()
+  Dessine les cartes d'événements selon la recherche et le filtre
+  (à venir/passés) ; chaque carte a un bouton d'inscription ou
+  d'annulation selon la situation de l'étudiant.
+
+
+==============================================================
+7) resources.js  - Affichage des ressources (étudiant + admin)
+==============================================================
+
+RÔLE DU FICHIER
+  Affiche la liste des ressources partagées. Il sert la page étudiant
+  (cartes) et la page admin (tableau). Il ne gère que l'affichage ; les
+  ajouts et modifications sont dans resource-form.js.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+canChange(item)
+  L'utilisateur peut-il modifier/supprimer cette ressource ? L'admin :
+  toujours oui ; l'étudiant : seulement si la ressource est à lui.
+
+getFormId()
+  Renvoie l'id du bon formulaire (page étudiant ou page admin).
+
+renderStudentCards(items)
+  Construit les cartes de ressources pour la page étudiant.
+
+renderAdminRows(items)
+  Construit les lignes du tableau pour la page admin.
+
+renderResources()
+  Lit la recherche et le filtre, appelle l'une des deux fonctions
+  précédentes, et met à jour les chiffres. La variable isAdminPage
+  indique dans quelle page on se trouve.
+
+
+==============================================================
+8) resource-form.js  - Formulaire des ressources (ajout/modif/suppression)
+==============================================================
+
+RÔLE DU FICHIER
+  Gère le formulaire des ressources : ajouter, modifier et supprimer. Après
+  chaque action il demande à resources.js de réafficher la liste.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+resetResourceForm()
+  Vide le formulaire et le remet en mode "ajout".
+
+saveResource(event)
+  Vérifie les champs (et que le lien commence par http/https). Si le champ
+  caché id a une valeur, elle modifie la ressource, sinon elle en crée une
+  nouvelle. Puis sauvegarde + journal + affichage.
+
+editResource(id)
+  Remplit le formulaire avec les données de la ressource et le passe en
+  mode "modification".
+
+deleteResource(id)
+  Supprime la ressource après confirmation (à condition de canChange).
+
+
+==============================================================
+9) lost-found.js  - Objets perdus côté étudiant
+==============================================================
+
+RÔLE DU FICHIER
+  Gère la page "objets perdus et trouvés" de l'étudiant : publier une
+  annonce, la modifier, la supprimer, la marquer comme résolue.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+authorOf(item)
+  Nom de l'auteur de l'annonce.
+
+renderAnnouncements()
+  Dessine les cartes d'annonces selon la recherche et le filtre, et met à
+  jour les trois chiffres.
+
+resetAnnouncementForm()
+  Remet le formulaire en mode "nouvelle annonce".
+
+saveAnnouncement(event)
+  Vérifie et crée une annonce (statut Open) ou modifie la tienne (selon le
+  champ caché id).
+
+handleAnnouncementClick(event)
+  Une seule fonction pour tous les boutons des cartes
+  (modifier/supprimer/Resolve/Reopen). Elle reconnaît le bouton cliqué grâce
+  à l'attribut data-, et vérifie que l'annonce est bien la tienne.
+
+
+==============================================================
+10) team-up.js  - Affichage des projets d'équipe (fichier 1 sur 3)
+==============================================================
+
+RÔLE DU FICHIER
+  Partie 1 sur 3 de la page Team Up : il affiche les cartes de projets, le
+  tableau "mes projets" et le tableau "mes demandes". Il ne modifie pas
+  les données, il les montre.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+projectMessage(message, type)
+  Raccourci pour afficher un message dans la page des projets.
+
+getPlaces(project)
+  Nombre de places restantes (jamais en dessous de 0).
+
+getActionHTML(project, places, myRequest)
+  Décide quel bouton/texte apparaît dans la carte :
+  mon projet (ouvrir/modifier/supprimer) - je suis membre (ouvrir) -
+  ma demande (statut) - demande d'adhésion - plus de places.
+
+getPendingHTML(pending)
+  Liste des demandes en attente avec les boutons Accept et Reject
+  (réservée au propriétaire du projet).
+
+renderTeamProjects()
+  Dessine toutes les cartes selon la recherche, puis appelle les deux
+  fonctions suivantes.
+
+renderMyProjects(projects, requests)
+  Tableau "mes projets" (statut, membres, places, demandes en attente).
+
+renderMyRequests(projects, requests)
+  Tableau "mes demandes" (projet, propriétaire, date, statut).
+
+
+==============================================================
+11) team-room.js  - Salle du projet : tâches et discussion (fichier 2 sur 3)
+==============================================================
+
+RÔLE DU FICHIER
+  Partie 2 sur 3 de Team Up : la salle du projet, où les membres voient les
+  tâches et discutent. Il contrôle qui a le droit de faire quoi (membre,
+  propriétaire, personne chargée de la tâche).
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+TASK_STATUSES
+  Statuts d'une tâche : To Do / In Progress / Completed.
+
+findOpenProject(projects, onlyOwner)
+  Renvoie le projet ouvert à condition que l'étudiant en soit membre (ou
+  propriétaire si onlyOwner=true). C'est le "gardien" des permissions.
+
+hideRoom()
+  Ferme la salle et la vide.
+
+getTaskHTML(task)
+  Carte d'une tâche. La personne chargée de la tâche voit une liste pour
+  changer le statut, les autres ne peuvent que lire.
+
+renderProjectRoom()
+  Dessine toute la salle : membres, tâches, discussion et formulaire de
+  tâches (pour le propriétaire).
+
+openProjectRoom(projectId)
+  Ouvre la salle si l'étudiant est membre.
+
+addDiscussionMessage()
+  Ajoute un message de discussion.
+
+addTask(form)
+  Seul le propriétaire crée une tâche et la confie à un membre.
+
+changeTaskStatus(taskId, newStatus)
+  Seule la personne chargée de la tâche peut changer son statut.
+
+
+==============================================================
+12) team-actions.js  - Actions sur les projets + démarrage de la page
+                       (fichier 3 sur 3)
+==============================================================
+
+RÔLE DU FICHIER
+  Partie 3 sur 3 de Team Up : les actions (créer, modifier, supprimer un
+  projet, demander à rejoindre, accepter ou refuser) et le démarrage de la
+  page. Il doit être chargé en dernier car il utilise les deux autres.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+resetProjectForm()
+  Remet le formulaire de projet en mode "nouveau".
+
+saveProject(event)
+  Crée un projet ou le modifie (nombre de places entre 1 et 30).
+
+editProject(id)
+  Remplit le formulaire avec ton projet pour le modifier.
+
+deleteProject(id)
+  Supprime ton projet avec toutes ses demandes (après confirmation).
+
+joinProject(id)
+  Envoie une demande d'adhésion (Pending). Refuse si c'est ton projet, s'il
+  est complet ou si tu as déjà fait une demande.
+
+answerRequest(requestId, accept)
+  Le propriétaire accepte ou refuse une demande en attente (Pending).
+  Accepter ajoute le membre et retire une place ; quand les places arrivent
+  à 0, le statut devient Full. Refuser change seulement le statut de la
+  demande en Rejected.
+
+(en bas du fichier) : exécute renderTeamProjects() et relie les
+  événements ; ce doit donc être le dernier fichier chargé.
+
+
+==============================================================
+13) community-profile.js  - Communauté + profil (un seul fichier)
+==============================================================
+
+RÔLE DU FICHIER
+  Deux pages dans un fichier : Community (publications, J'aime,
+  commentaires) et Profile (modifier ses informations). Il reconnaît la page
+  grâce à la présence du formulaire postForm.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+-- Partie Community --
+getCommentsHTML(comments, postId)
+  Construit les commentaires d'une publication.
+
+renderPosts()
+  Dessine les publications (selon la recherche) avec le nombre de J'aime et
+  de commentaires.
+
+addPost(event)
+  Publie une nouvelle publication.
+
+toggleLike(postId)
+  Si tu as déjà aimé, elle retire le J'aime, sinon elle l'ajoute
+  (interrupteur marche/arrêt).
+
+addComment(postId, text)
+  Ajoute un commentaire.
+
+withoutPost(list, postId)
+  Renvoie la liste sans les éléments de cette publication (ses
+  commentaires ou ses J'aime).
+
+deletePost(postId)
+  Supprime ta publication avec ses commentaires et ses J'aime (après
+  confirmation).
+
+startCommunity()
+  Relie les événements de la page Community et la démarre.
+
+-- Partie Profile --
+countMine(key)
+  Compte les éléments de l'étudiant dans une table donnée (ressources,
+  projets...) pour la section My Activity.
+
+showProfile()
+  Remplit le formulaire avec les données de l'étudiant et ses chiffres
+  d'activité.
+
+saveProfile(event)
+  Sauvegarde le nom, l'e-mail et la filière dans USERS, puis met aussi à jour
+  la session (setSession) pour que le nouveau nom apparaisse dans toutes
+  les pages.
+
+(comment sait-il quelle page ?) Si le formulaire postForm existe, c'est
+  Community, sinon c'est Profile.
+
+
+==============================================================
+14) admin.js  - Tableau de bord admin + gestion des étudiants
+==============================================================
+
+RÔLE DU FICHIER
+  Le tableau de bord de l'administrateur et la gestion des comptes
+  étudiants (voir, chercher, suspendre ou réactiver).
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+showAdminDashboard()
+  Affiche les neuf chiffres et les 10 dernières activités (journaux +
+  annonces d'objets perdus).
+
+getStudentAccounts()
+  Renvoie seulement les comptes étudiants (sans l'admin).
+
+displayStudents()
+  Dessine le tableau des étudiants selon la recherche et le filtre de
+  statut.
+
+changeStudentStatus(matricule)
+  Inverse le statut du compte (actif <-> suspendu) et le note dans le
+  journal.
+
+showStudentsPage()
+  Relie la recherche, le filtre et les boutons du tableau, et démarre la
+  page.
+
+
+==============================================================
+15) admin-events.js  - Gestion des événements
+==============================================================
+
+RÔLE DU FICHIER
+  Permet à l'administrateur de gérer les événements : créer, modifier,
+  supprimer, avec les chiffres en haut de la page.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+updateAdminEventStatistics()
+  Chiffres des événements.
+
+renderAdminEvents()
+  Tableau des événements (avec boutons modifier et supprimer).
+
+saveEvent(event)
+  Crée un événement ou le modifie (selon le champ caché id).
+
+deleteEvent(eventId)
+  Supprime l'événement après confirmation.
+
+editEvent(eventId)
+  Remplit le formulaire pour modifier l'événement.
+
+
+==============================================================
+16) admin-lost-found.js  - Gestion des objets perdus
+==============================================================
+
+RÔLE DU FICHIER
+  Permet à l'administrateur de gérer les annonces d'objets perdus : les
+  voir, filtrer, changer leur statut, les supprimer.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+renderLostAnnouncements()
+  Tableau des annonces avec recherche et filtres de type et de statut.
+
+showDetails(item)
+  Remplit la fenêtre Modal avec les détails de l'annonce et l'ouvre.
+
+changeStatus(item, items)
+  Bascule le statut Open <-> Resolved et sauvegarde.
+
+deleteAnnouncement(item, items)
+  Supprime l'annonce après confirmation.
+
+
+==============================================================
+17) admin-projects.js  - Gestion des projets
+==============================================================
+
+RÔLE DU FICHIER
+  Permet à l'administrateur de suivre les projets Team Up : statut,
+  membres, demandes, et supprimer un projet.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+getProjectStatus(project)
+  Renvoie Full ou Open.
+
+updateProjectStatistics(projects, requests)
+  4 chiffres : projets, ouverts, demandes en attente, membres.
+
+populateProjectCategories(projects)
+  Construit la liste des catégories à partir des projets eux-mêmes et garde
+  le choix actuel.
+
+renderAdminProjects()
+  Tableau des projets avec les membres et les demandes dans des <details>.
+
+deleteProject(projectId)
+  Supprime le projet et ses demandes ensemble.
+
+
+==============================================================
+18) admin-contact.js  (52 lignes)  - Messages de contact
+==============================================================
+
+RÔLE DU FICHIER
+  Permet à l'administrateur de lire et supprimer les messages envoyés par
+  les visiteurs depuis la page contact.
+
+LES FONCTIONS (dans l'ordre du fichier)
+  ---
+showMessages()
+  Lit campushub_messages et construit un tableau (createElement) avec un
+  bouton de suppression. Elle utilise textContent : le HTML écrit par un
+  visiteur ne peut donc pas être exécuté.
+
+deleteMessage(index)
+  Supprime le message de rang index après confirmation, puis réaffiche.
+
+
+##############################################################
+  PARTIE 2 : fichiers CSS
+##############################################################
+
+Chaque page charge : les fichiers de la page + responsive.css + (night.css
+ou night-app.css) à la fin. Le dernier l'emporte sur les précédents en cas
+de conflit ; le thème nuit change donc les couleurs sans toucher aux
+anciens fichiers.
+
+Remarque : main.css n'est relié à aucune page actuellement (ancienne copie
+proche de style.css). Ne t'appuie pas dessus et ne le modifie pas.
+
+--------------------------------------------------------------
+Pages publiques
+--------------------------------------------------------------
+style.css  (presque toutes les pages)
+  Mise en forme de la page d'accueil : .hero-section (section principale),
+  .hero-btn, .feature-card (carte de fonctionnalité) et son :hover,
+  .cta-section, le pied de page (.footer-brand...). Utilise flex et grid.
+
+public-pages.css  (about et contact)
+  .about-hero et .contact-hero (en-tête de page), .contact-form-box (boîte
+  du formulaire) et :focus de ses champs, .contact-item et
+  .contact-social.
+
+auth.css  (login et register)
+  .auth-section et .auth-card (la carte), .auth-btn, .auth-icon,
+  .verification-success (message de réussite de la vérification).
+
+night.css  (pages publiques, dernier fichier)
+  Le fond nocturne : body::before (ciel et crépuscule), body::after
+  (étoiles), html::before (lune et ville), boules de lumière sur la page
+  d'accueil seulement. Change la couleur des boutons en doré et rend les
+  cartes en verre (rgba + backdrop-filter). La partie avancée est à la fin
+  sous ADVANCED.
+
+--------------------------------------------------------------
+Pages étudiant et admin
+--------------------------------------------------------------
+dashboard.css  (toutes les pages étudiant et admin)
+  .dashboard-navbar, .dashboard-stat (carte de chiffre) avec
+  .dashboard-stat-number, .dashboard-panel (panneau de listes),
+  .dashboard-list-item, .dashboard-shortcut, .dashboard-empty.
+
+services.css  (pages étudiant + admin/events)
+  Structure de la page : .service-layout (menu latéral + contenu),
+  .service-sidebar, .service-link (et l'actif .active), .service-main,
+  .service-card (boîte du formulaire), .service-item (élément de liste),
+  .post-item et .empty-state.
+
+student-pages.css  (resources, lost-found, team-up, community, profile)
+  .lost-student-card avec .lost-type-badge (.lost/.found) et
+  .lost-status-badge (.open/.resolved), la salle de projet
+  (.project-room-*, .project-discussion-*, .team-task-*), .team-up-card,
+  les champs de recherche.
+
+admin-pages.css  (pages admin : students, resources, lost-found,
+                  projects, contact)
+  Les tableaux : .admin-resources-table, .lost-admin-table,
+  .project-admin-table, badges de statut (.project-status-badge),
+  formulaire des ressources .admin-resource-form, champs de recherche par id.
+
+responsive.css  (toutes les pages)
+  20 règles @media. Écrans 768-1023 (tablette), 1024 et plus (ordinateur),
+  moins de 767 (téléphone), moins de 991. C'est ici que la grille passe de
+  plusieurs colonnes à une seule colonne sur téléphone et que les tailles
+  de police changent.
+
+night-app.css  (pages étudiant et admin, dernier fichier)
+  Thème nuit calme assorti à la page d'accueil : fond sombre et étoiles
+  légères, cartes en verre, champs transparents, boutons dorés, tableaux
+  transparents, fenêtre Modal sombre. On y a ajouté la mise en forme de
+  .service-home-card qui n'avait aucun CSS, et corrigé la hauteur de
+  .dashboard-panel (elle chevauchait la ligne suivante). La partie
+  avancée est à la fin sous ADVANCED.
+
+--------------------------------------------------------------
+Propriétés CSS simples qui reviennent partout
+--------------------------------------------------------------
+display:flex / grid      disposer les éléments en ligne ou en grille
+@media (max-width:...)   règles qui ne s'appliquent qu'à une taille d'écran
+rgba(r,g,b,transparence) couleur avec transparence (0 transparent, 1 opaque)
+box-shadow               ombre autour de l'élément
+:hover                   quand la souris passe dessus
+:focus                   quand on écrit dans le champ
+transition               mouvement doux quand une propriété change
+border-radius            coins arrondis
+
+--------------------------------------------------------------
+Propriétés avancées (à la fin de night.css et night-app.css)
+--------------------------------------------------------------
+body::before / ::after   faux éléments créés par CSS (fond et étoiles)
+position:fixed + z-index les fixe derrière le contenu
+@keyframes + animation   mouvement (crépuscule, scintillement des étoiles,
+                         boules de lumière)
+backdrop-filter: blur    flouter ce qui est derrière la carte (effet verre)
+:has(.hero-section)      applique une règle seulement si la page contient
+                         cet élément
+prefers-reduced-motion   arrête les animations pour qui le préfère dans son
+                         système
+
+==============================================================
+Ce que je n'ai pas testé
+==============================================================
+- Icônes Bootstrap Icons : non chargées dans l'environnement de test
+  (bloquées), je n'ai donc pas vérifié leur apparence.
+- L'affichage sur un vrai téléphone.
+- Le vrai Bootstrap depuis Internet : testé avec une copie locale 5.3.2.
+- Certaines phrases décrivent brièvement ce que fait la fonction. Pour les
+  détails exacts, ouvre la fonction dans son fichier.

@@ -1,0 +1,369 @@
+html {
+    background-color: #02030a;
+}
+
+body {
+    background-color: transparent;
+    color: #d0d8ea;
+}
+
+/* The sections were white or light gray: now they are transparent, so the night is visible */
+.hero-section, .how-section, .features-section, .why-section, .values-section,
+.about-hero, .about-mission, .about-vision, .contact-hero, .contact-section, .auth-section {
+    background-color: transparent;
+}
+
+/* Titles and texts */
+.hero-text h1, .section-heading h2, .about-hero h1, .mission-text h2, .vision-text h2,
+.contact-hero h1, .auth-heading h1, .feature-card h4, .step-card h4, .why-card h4,
+.value-card h4, .image-card h5, .auth-card h3, .password-heading,
+.contact-form-box h2, .contact-form-box .form-label, .form-label {
+    color: #ffffff;
+}
+
+.hero-description, .hero-note, .section-heading p, .about-hero p:not(.section-label),
+.mission-text p:not(.section-label), .vision-text p:not(.section-label), .contact-hero p,
+.feature-card p, .step-card p, .why-card p, .value-card p, .image-card p,
+.auth-heading p, .auth-description, .auth-bottom p, .form-text, .contact-form-box > p {
+    color: #b8c1d6;
+}
+
+/* The blue color of the old design becomes gold */
+.hero-label, .section-label, .auth-label, .step-number, .value-number, .why-card i,
+.hero-text h1 span, .section-heading h2 span, .about-hero h1 span, .mission-text h2 span,
+.vision-text h2 span, .auth-heading h1 span, .auth-bottom a, .hero-note i {
+    color: #ffcf6b;
+}
+
+/* ---------- 2. NAVBAR, CARDS, FORMS, BUTTONS, FOOTER ---------- */
+
+.main-navbar, .navbar.bg-white {
+    background-color: rgba(2, 4, 12, 0.65) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-brand, .navbar-light .navbar-brand {
+    color: #ffffff;
+}
+
+.navbar-brand span {
+    color: #ffcf6b;
+}
+
+.navbar-light .nav-link {
+    color: #dce4f2;
+}
+
+.navbar-light .nav-link:hover {
+    color: #ffcf6b;
+}
+
+.navbar-light .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.image-card, .feature-card, .step-card, .why-card, .value-card,
+.auth-card, .contact-form-box, .contact-info {
+    background-color: rgba(5, 8, 20, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    color: #d0d8ea;
+}
+
+.feature-card:hover, .step-card:hover, .why-card:hover, .value-card:hover {
+    transform: translateY(-8px);
+    border-color: #ffcf6b;
+}
+
+.feature-card, .step-card, .why-card, .value-card {
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.contact-description, .contact-item p {
+    color: #b8c1d6;
+}
+
+.form-control, .form-select {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.form-control::placeholder {
+    color: #8c97b0;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffcf6b;
+    box-shadow: 0 0 0 3px rgba(255, 207, 107, 0.25);
+    color: #ffffff;
+}
+
+.form-select option {
+    background-color: #0b1233;
+    color: #ffffff;
+}
+
+.btn-primary, .nav-register, .cta-btn {
+    background-color: #ffcf6b;
+    border-color: #ffcf6b;
+    color: #000000;
+    font-weight: bold;
+    transition: transform 0.25s;
+}
+
+.btn-primary:hover, .nav-register:hover, .cta-btn:hover {
+    background-color: #ffb938;
+    border-color: #ffb938;
+    color: #000000;
+    transform: translateY(-3px) scale(1.04);
+}
+
+.btn-primary, .nav-register, .cta-btn {
+    background-image: none;
+}
+
+.btn-outline-secondary, .btn-outline-light {
+    background-color: transparent;
+    border-color: #9ba9bf;
+    color: #dfe6f5;
+}
+
+.btn-outline-secondary:hover, .btn-outline-light:hover {
+    background-color: rgba(255, 207, 107, 0.15);
+    border-color: #ffcf6b;
+    color: #ffcf6b;
+}
+
+.navbar-light .nav-link.active, .navbar-light .nav-link:hover, .nav-link.active {
+    color: #ffcf6b;
+}
+
+.contact-info h2, .contact-item h5, .contact-info h5, .contact-info .contact-social h5, .brand-icon {
+    color: #ffcf6b;
+}
+
+.contact-icon {
+    background-color: rgba(255, 207, 107, 0.18);
+    color: #ffcf6b;
+}
+
+.contact-social a {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.contact-social a:hover {
+    background-color: #ffcf6b;
+    color: #000000;
+}
+
+.btn-outline-primary {
+    border-color: #ffcf6b;
+    color: #ffcf6b;
+}
+
+.btn-outline-primary:hover {
+    background-color: #ffcf6b;
+    color: #000000;
+}
+
+.cta-section {
+    background-color: rgba(11, 18, 51, 0.7);
+}
+
+.main-footer {
+    background-color: rgba(2, 4, 12, 0.85);
+}
+
+::selection {
+    background-color: #ffcf6b;
+    color: #000000;
+}
+
+/* ==========================================
+   3. ADVANCED (not in the course yet)
+   ========================================== */
+
+/* The sky: dark gradient + green and purple aurora that moves slowly */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(ellipse 60% 40% at 15% 15%, rgba(0, 255, 163, 0.28), transparent),
+        radial-gradient(ellipse 55% 45% at 85% 10%, rgba(124, 58, 237, 0.38), transparent),
+        linear-gradient(#02030a 0%, #0b1233 60%, #27346b 100%);
+    background-size: 140% 140%, 140% 140%, 100% 100%;
+    animation: aurora 20s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+    from { background-position: 0% 0%, 100% 0%, 0 0; }
+    to   { background-position: 100% 30%, 0% 20%, 0 0; }
+}
+
+/* The stars: many small radial-gradients that twinkle */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-repeat: no-repeat;
+    background-image:
+        radial-gradient(1px 1px at 49% 62%, #fff, transparent),
+        radial-gradient(2px 1px at 79% 3%, #fff, transparent),
+        radial-gradient(1px 2px at 72% 31%, #fff, transparent),
+        radial-gradient(1px 2px at 71% 62%, #fff, transparent),
+        radial-gradient(1px 1px at 31% 21%, #fff, transparent),
+        radial-gradient(2px 2px at 96% 3%, #fff, transparent),
+        radial-gradient(2px 1px at 22% 7%, #fff, transparent),
+        radial-gradient(1px 1px at 36% 62%, #fff, transparent),
+        radial-gradient(2px 2px at 93% 56%, #fff, transparent),
+        radial-gradient(1px 2px at 19% 48%, #fff, transparent),
+        radial-gradient(1px 1px at 19% 65%, #fff, transparent),
+        radial-gradient(1px 2px at 88% 57%, #fff, transparent),
+        radial-gradient(2px 2px at 55% 66%, #fff, transparent),
+        radial-gradient(1px 2px at 70% 54%, #fff, transparent),
+        radial-gradient(2px 1px at 45% 5%, #fff, transparent),
+        radial-gradient(1px 1px at 91% 43%, #fff, transparent),
+        radial-gradient(2px 1px at 93% 29%, #fff, transparent),
+        radial-gradient(2px 2px at 38% 17%, #fff, transparent),
+        radial-gradient(1px 2px at 83% 63%, #fff, transparent),
+        radial-gradient(1px 2px at 10% 54%, #fff, transparent),
+        radial-gradient(1px 1px at 39% 56%, #fff, transparent),
+        radial-gradient(1px 1px at 7% 7%, #fff, transparent),
+        radial-gradient(1px 2px at 72% 37%, #fff, transparent),
+        radial-gradient(2px 1px at 6% 41%, #fff, transparent),
+        radial-gradient(1px 1px at 15% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 54% 39%, #fff, transparent),
+        radial-gradient(2px 2px at 21% 7%, #fff, transparent),
+        radial-gradient(1px 2px at 48% 19%, #fff, transparent),
+        radial-gradient(1px 2px at 60% 68%, #fff, transparent),
+        radial-gradient(1px 1px at 81% 66%, #fff, transparent),
+        radial-gradient(1px 2px at 83% 32%, #fff, transparent),
+        radial-gradient(1px 2px at 35% 68%, #fff, transparent),
+        radial-gradient(1px 2px at 3% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 4% 50%, #fff, transparent),
+        radial-gradient(2px 1px at 9% 44%, #fff, transparent),
+        radial-gradient(1px 2px at 88% 47%, #fff, transparent),
+        radial-gradient(2px 2px at 96% 64%, #fff, transparent),
+        radial-gradient(1px 1px at 88% 4%, #fff, transparent),
+        radial-gradient(1px 2px at 82% 60%, #fff, transparent),
+        radial-gradient(1px 2px at 24% 48%, #fff, transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.35; }
+    to   { opacity: 1; }
+}
+
+/* The moon + the university skyline at the bottom (picture drawn in SVG) */
+html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle 34px at 88% 22%, #fff6d6 96%, transparent 100%),
+        radial-gradient(circle 120px at 88% 22%, rgba(255, 246, 214, 0.35), transparent),
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 300%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Crect x=%220%22 y=%22202%22 width=%2296%22 height=%2298%22 fill=%22%230a0f1f%22/%3E%3Crect x=%2229%22 y=%22216%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%2269%22 y=%22216%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%2249%22 y=%22240%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%2269%22 y=%22240%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%2229%22 y=%22264%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%2269%22 y=%22264%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%2296%22 y=%22228%22 width=%22105%22 height=%2272%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22125%22 y=%22242%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22185%22 y=%22242%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22105%22 y=%22266%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22165%22 y=%22266%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22206%22 y=%22145%22 width=%2279%22 height=%22155%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22215%22 y=%22159%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22255%22 y=%22207%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22275%22 y=%22207%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22235%22 y=%22231%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22275%22 y=%22255%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22235%22 y=%22279%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22288%22 y=%22221%22 width=%2260%22 height=%2279%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22350%22 y=%22224%22 width=%22115%22 height=%2276%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22359%22 y=%22238%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22419%22 y=%22262%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22359%22 y=%22286%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22379%22 y=%22286%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22399%22 y=%22286%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22439%22 y=%22286%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22466%22 y=%22140%22 width=%22105%22 height=%22160%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22515%22 y=%22154%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22475%22 y=%22178%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22515%22 y=%22202%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22535%22 y=%22202%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22555%22 y=%22202%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22495%22 y=%22226%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22535%22 y=%22226%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22475%22 y=%22250%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22555%22 y=%22250%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22577%22 y=%22139%22 width=%22105%22 height=%22161%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22606%22 y=%22153%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22646%22 y=%22153%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22666%22 y=%22153%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22586%22 y=%22177%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22606%22 y=%22177%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22646%22 y=%22177%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22666%22 y=%22177%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22586%22 y=%22201%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22606%22 y=%22201%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22646%22 y=%22201%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22606%22 y=%22225%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22586%22 y=%22249%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22586%22 y=%22273%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22606%22 y=%22273%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22683%22 y=%22188%22 width=%2257%22 height=%22112%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22692%22 y=%22226%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22692%22 y=%22250%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22745%22 y=%22147%22 width=%2288%22 height=%22153%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22794%22 y=%22161%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22774%22 y=%22209%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22794%22 y=%22209%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22774%22 y=%22233%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22814%22 y=%22257%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22835%22 y=%22220%22 width=%22101%22 height=%2280%22 fill=%22%230a0f1f%22/%3E%3Crect x=%22844%22 y=%22234%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22864%22 y=%22234%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22884%22 y=%22234%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22904%22 y=%22234%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22844%22 y=%22282%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%221324%22 y=%22197%22 width=%2275%22 height=%22103%22 fill=%22%230a0f1f%22/%3E%3Crect x=%221353%22 y=%22211%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%221333%22 y=%22283%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%221373%22 y=%22283%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%221405%22 y=%22205%22 width=%2268%22 height=%2295%22 fill=%22%230a0f1f%22/%3E%3Crect x=%221414%22 y=%22243%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%221414%22 y=%22267%22 width=%227%22 height=%2210%22 fill=%22%23ffcf6b%22 opacity=%22.75%22/%3E%3Crect x=%22930%22 y=%22110%22 width=%22290%22 height=%22190%22 fill=%22%230c1330%22/%3E%3Cpolygon points=%22930,110 1075,40 1220,110%22 fill=%22%230c1330%22/%3E%3Crect x=%221050%22 y=%2210%22 width=%2250%22 height=%2240%22 fill=%22%230c1330%22/%3E%3Crect x=%22950%22 y=%22170%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%22982%22 y=%22210%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221014%22 y=%22170%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221014%22 y=%22210%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221014%22 y=%22250%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221078%22 y=%22130%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221078%22 y=%22170%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221078%22 y=%22250%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221110%22 y=%22130%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221110%22 y=%22210%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221110%22 y=%22250%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221142%22 y=%22210%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221142%22 y=%22250%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221174%22 y=%22130%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221174%22 y=%22170%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221174%22 y=%22210%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3Crect x=%221174%22 y=%22250%22 width=%2212%22 height=%2220%22 fill=%22%23ffcf6b%22 opacity=%22.8%22/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 0, 0 0, bottom center;
+    background-size: 100% 100%, 100% 100%, 100% 200px;
+    opacity: 0.8;
+    animation: moonGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+    from { opacity: 0.55; }
+    to   { opacity: 0.85; }
+}
+
+/* Fireflies that go up: only on the home page (the page that has .hero-section) */
+html:has(.hero-section)::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 200%;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-image:
+        radial-gradient(4px 4px at 26% 45%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 50% 81%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 36% 43%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 51% 18%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 6% 77%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 90% 21%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 42% 69%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 31% 88%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 37% 35%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 44% 28%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 89% 60%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 86% 94%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 15% 18%, #ffe08a, transparent),
+        radial-gradient(4px 4px at 79% 46%, #ffe08a, transparent);
+    filter: drop-shadow(0 0 6px #ffcf6b);
+    opacity: 0.7;
+    animation: rise 25s linear infinite;
+}
+
+@keyframes rise {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+}
+
+/* Appearance animation of the first section of each page */
+.hero-section .container, .about-hero .container, .contact-hero .container,
+.auth-section .container {
+    animation: appear 1s ease both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+}
+
+/* Shining gold gradient on the words in the main titles */
+.hero-text h1 span, .about-hero h1 span, .auth-heading h1 span {
+    background: linear-gradient(90deg, #ffcf6b, #ff7a45, #ffcf6b);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200%; }
+}
+
+/* Glass effect on the cards and the navbar */
+.image-card, .feature-card, .step-card, .why-card, .value-card,
+.auth-card, .contact-form-box, .contact-info, .main-navbar, .navbar.bg-white {
+    backdrop-filter: blur(8px);
+}
+
+/* The hero button of the home page beats like a heart */
+.hero-section .btn-primary {
+    animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 207, 107, 0.6); }
+    70%  { box-shadow: 0 0 0 18px transparent; }
+}
+
+/* People who do not like animations (system setting) see a still page */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
