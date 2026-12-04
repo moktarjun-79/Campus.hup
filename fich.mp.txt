@@ -1,0 +1,14 @@
+pas wes AhmedAhmed123
+pas ygs KALBHD1245
+pas jun moktarjun1254
+
+
+Admin ID: ADMIN01
+ Password: " admin1 "
+
+open registre and c+v
+allow pasting
+ (()=>{let u=JSON.parse(localStorage.getItem("campushub_users"));u=u.filter(x=>x.matricule!=="2026002");localStorage.setItem("campushub_users",JSON.stringify(u));location.reload();})()
+
+
+presentation + whey i utilise json et non utilise tableau normale
